@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MICHAEL CHRISTMAS!!!</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', 'Times New Roman', cursive;
+            overflow: hidden;
+            cursor: url('custom-cursor.png'), auto;
+        }
+
+        /* SCREEN 1: LANDING */
+        #landing-screen {
+            background: #ffffff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .title-container {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .title-part1 {
+            font-size: 3rem;
+            font-weight: normal;
+            color: #000000;
+            display: inline-block;
+        }
+
+        /* Typed.js will add cursor automatically */
+        .typed-cursor {
+            color: #000000;
+        }
+
+        .title-part2 {
+            font-family: 'Archivo Black', Impact, 'Arial Black', sans-serif;
+            font-size: 6rem;
+            font-weight: 900;
+            color: #ff0000;
+            text-shadow:
+                8px 8px 0px #00aa00,
+                0 0 10px rgba(255, 0, 0, 0.8),
+                0 0 20px rgba(255, 0, 0, 0.6),
+                0 0 30px rgba(255, 0, 0, 0.4);
+            opacity: 0;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .enter-button {
+            font-family: 'Archivo Black', Impact, 'Arial Black', sans-serif;
+            font-size: 2rem;
+            background: none;
+            border: none;
+            color: #ff0000;
+            font-weight: 900;
+            cursor: pointer;
+            opacity: 0;
+            text-shadow:
+                4px 4px 0px #ffffff,
+                0 0 10px rgba(255, 255, 255, 1),
+                0 0 20px rgba(255, 255, 255, 0.75),
+                0 0 30px rgba(255, 255, 255, 0.5),
+                0 0 40px rgba(255, 255, 255, 0.375);
+            transition: all 0.3s ease;
+            margin-top: 5rem;
+        }
+
+        .enter-button:hover {
+            transform: scale(1.1);
+            text-shadow:
+                4px 4px 0px #ffffff,
+                0 0 15px rgba(255, 255, 255, 1),
+                0 0 30px rgba(255, 255, 255, 1),
+                0 0 45px rgba(255, 255, 255, 0.75),
+                0 0 60px rgba(255, 255, 255, 0.625);
+        }
+
+        /* SCREEN 2: GIFTS */
+        #gifts-screen {
+            background: #590c1e;
+            height: 100vh;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: auto;
+        }
+
+        #ascii-santa {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 2rem;
+            padding: 2rem;
+            padding-left: calc(2rem + 100px);
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        #ascii-santa pre {
+            color: #ffffff;
+            font-family: 'Courier New', monospace;
+            font-size: 0.4rem;
+            line-height: 1;
+            margin: 0;
+            white-space: pre;
+            opacity: 0.3;
+        }
+
+        .gifts-title {
+            font-size: 3.5rem;
+            color: #fff;
+            text-shadow:
+                0 0 10px #00ff00,
+                0 0 20px #00ff00,
+                0 0 30px #00ff00,
+                0 0 40px #00ff00,
+                0 0 50px #00ff00,
+                0 0 60px #00ff00;
+            margin-bottom: 2rem;
+            margin-top: -5rem;
+            z-index: 10;
+            position: relative;
+        }
+
+        .gifts-container {
+            display: flex;
+            gap: 5rem;
+            align-items: center;
+            z-index: 10;
+            position: relative;
+            margin-top: 4rem;
+        }
+
+        .gift-box {
+            width: 200px;
+            height: 200px;
+            background: #c91e46;
+            box-shadow:
+                0 0 30px #c91e46,
+                10px 10px 0px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            position: relative;
+            animation: giftFloat 3s ease-in-out infinite;
+            transition: transform 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .gift-box:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .gift-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: white;
+        }
+
+        .gift-box:hover {
+            animation: cartoonPop 0.6s ease;
+        }
+
+        @keyframes giftFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes cartoonPop {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.3); }
+            50% { transform: scale(0.95); }
+            70% { transform: scale(1.2); }
+            85% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #FFE5D4 0%, #D4E5FF 100%);
+            padding: 3rem;
+            border: 8px solid #000;
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.5);
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalPop 0.5s ease;
+        }
+
+        @keyframes modalPop {
+            0% { transform: scale(0) rotate(-180deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        .close-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 2rem;
+            background: #ff0000;
+            color: #fff;
+            border: 3px solid #000;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .close-button:hover {
+            transform: rotate(90deg) scale(1.2);
+        }
+
+        .modal-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #000;
+            text-shadow: 2px 2px 0px #fff;
+            font-family: Helvetica, Arial, sans-serif;
+        }
+
+        .modal-content p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #000;
+            margin-bottom: 1rem;
+            font-family: Helvetica, Arial, sans-serif;
+            text-shadow: 1px 1px 0px #fff;
+        }
+
+        .sweatshirt-img {
+            width: 100%;
+            max-width: 400px;
+            border: 5px solid #000;
+            margin: 1rem 0;
+            transform: rotate(2deg);
+            box-shadow: 5px 5px 0px rgba(0, 0, 0, 0.3);
+        }
+
+        /* FINAL MESSAGE */
+        #final-message {
+            display: none;
+            position: relative;
+            background: transparent;
+            padding: 0;
+            margin-bottom: 2rem;
+            margin-top: -5rem;
+            font-family: 'Times New Roman', serif;
+            color: #fff;
+            text-shadow:
+                0 0 10px #c91e46,
+                0 0 20px #c91e46,
+                0 0 30px #c91e46,
+                0 0 40px #c91e46;
+            font-size: 3.5rem;
+            font-weight: bold;
+            text-align: center;
+            z-index: 10;
+            white-space: nowrap;
+        }
+
+        #final-message p {
+            margin: 0;
+        }
+
+        /* Hidden class */
+        .hidden {
+            display: none !important;
+        }
+
+        .visible {
+            display: flex !important;
+        }
+
+        /* Click to start overlay */
+        #start-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            cursor: pointer;
+        }
+
+        #start-overlay .start-text {
+            font-size: 1.2rem;
+            color: #000000;
+            font-family: 'Times New Roman', serif;
+            text-align: center;
+        }
+
+        #start-overlay .volume-text {
+            font-size: 0.9rem;
+            color: #000000;
+            font-family: 'Times New Roman', serif;
+            margin-top: 0.5rem;
+            text-align: center;
+        }
+
+        /* Background video */
+        #background-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background video (hidden initially) -->
+    <video id="background-video" loop>
+        <source src="john_cena.mp4" type="video/mp4">
+    </video>
+
+    <!-- Click to start overlay -->
+    <div id="start-overlay" onclick="startExperience()">
+        <div>
+            <div class="start-text">click anywhere to start</div>
+            <div class="volume-text">(turn volume on)</div>
+        </div>
+    </div>
+    <!-- SCREEN 1: LANDING -->
+    <div id="landing-screen">
+        <div class="title-container">
+            <div class="title-part1">
+                <span id="typed-text"></span>
+            </div>
+            <div class="title-part2" id="title-part2">MICHAEL CHRISTMAS!!</div>
+        </div>
+        <button class="enter-button" onclick="enterGifts()">click HERE to be blessed by santa</button>
+    </div>
+
+    <!-- SCREEN 2: GIFTS -->
+    <div id="gifts-screen">
+        <div id="ascii-santa">
+            <pre>                        ..,,,,,,,,,,,,,,,,..
+                        ..,,;;;;;;;;;;;;;;;;;;;;;;;;;;,,.
+                    .,::::;;;;aaaaaaaaaaaaaaaaaaaaaaaaaaa;;,,.
+                .,;;,:::a@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@a,
+              ,;;;;.,a@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@a
+           ,;;;;%;.,@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@a,
+        ,;%;;;;%%;,@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+     ,;;%%;;;;;%%;;@@@@@@@@@@@@@@'%v%v%v%v%v%v%v%v%v%v%v%v`@@@@@@@@@
+   ,;;%%;;;;:;;;%;;@@@@@@@@@'%vvvvvvvvvnnnnnnnnnnnnnnnnvvvvvv%`@@@@'
+  ,;%%;;;;;:;;;;;;;;@@@@@'%vvva@@@@@@@@avvnnnnnnnnnnvva@@@@@@@OOov,
+ ,;%;;;;;;:::;;;;;;;@@'OO%vva@@@@@@@@@@@@vvnnnnnnnnvv@@@@@@@@@@@Oov
+ ;%;;;;;;;:::;;;;;;;;'oO%vvn@@%nvvvvvvvv%nnnnnnnnnnnnn%vvvvvvnn%@Ov
+ ;;;;;;;;;:::;;;;;;::;oO%vvnnnn>>nn.   `nnnnnnnnnnnn>>nn.   `nnnvv'
+ ;;;;;;;;;:::;;;;;;::;oO%vvnnvvmmmmmmmmmmvvvnnnnnn;%mmmmmmmmmmmmvv,
+ ;;;;;;;;;:::;;;;;;::;oO%vvmmmmmmmmmmmmmmmmmvvnnnv;%mmmmmmmmmmmmmmmv,
+ ;;;;;;;;;;:;;;;;;::;;oO%vmmmmnnnnnnnnnnnnmmvvnnnvmm;%vvnnnnnnnnnmmmv
+  `;%;;;;;;;:;;;;::;;o@@%vvmmnnnnnnnnnnnvnnnnnnnnnnmmm;%vvvnnnnnnmmmv
+   `;;%%;;;;;:;;;::;.oO@@%vmmnnnnnnnnnvv%;nnnnnnnnnmmm;%vvvnnnnnnmmv'
+     `;;;%%;;;:;;;::;.o@@%vvnnnnnnnnnnnvv%;nnnnnnnmm;%vvvnnnnnnnv%'@a.
+      a`;;;%%;;:;;;::;.o@@%vvvvvvvvvvvvvaa@@@@@@@@@@@@aa%%vvvvv%%@@@@o.
+     .@@o`;;;%;;;;;;::;,o@@@%vvvvvvva@@@@@@@@@@@@@@@@@@@@@avvvva@@@@@%O,
+    .@@@@@Oo`;;;;;;;;::;o@@@@@@@@@@@@@@@@@@@@"""""""@@@@@@@@@@@@@@@@@OO@a
+  .@@@@@@@@@OOo`;;;;;;:;o@@@@@@@@@@@@@@@@"           "@@@@@@@@@@@@@@oOO@@@,
+ .@@@@o@@@@@@@OOo`;;;;:;o,@@@@@@@@@@%vvvvvvvvvvvvvvvvvv%%@@@@@@@@@oOOO@@@@@,
+ @@@@o@@@@@@@@@OOo;::;'oOOooooooooOOOo%vvvvvvvvvvvvvv%oOOooooooooOOO@@@O@@@,
+ @@@oO@@@@@@@@@OOa@@@@@a,oOOOOOOOOOOOOOOoooooooooooooOOOOOOOOOOOOOO@@@@Oo@@@
+ @@@oO@@@@@@@OOa@@@@@@@@Oo,oO@@@@@@@@@@OOOOOOOOOOOOOO@@@@@@@@@@@@@@@@@@Oo@@@
+ @@@oO@@@@@@OO@@@@@@@@@@@OO,oO@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@
+ @@@@o@@@@@@OO@@@@@@@@@@OOO,oO@@@@@@@@@O@@@@@@@@@@@@@@@@@@@@@o@@@@@@@@@O@@@@
+ @@@@@o@@@@@OOo@@@@@@@OOOO'oOO@@@@@@@@Oo@@@@@@@@@@@@O@@@@@@@@Oo@@@@@@@@@@@@a
+`@@@@@@@O@@@OOOo`OOOOOOO'oOO@@@@@@@@@O@@@@@@@@@@@@@@@O@@@@@@@@Oo@@@@@@@@@@@@
+ `@@@@@OO@@@@@OOOooooooooOO@@@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@@@@@Oo@@@@@@oO@@@@
+   `@@@OO@@@@@@@@@@@@@@@@@@@O@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@@@@@O@@@@@@@oO@@@'
+      `@@`O@@@@@@@@@@@@@@@@@@@Oo@@@@@@@@@@@@@@@@@@@@@@Oo@@@@@@@@@@@@@@@O@@@'
+        `@ @@@@@@@@@@@@@@@@@@@OOo@@@@@@@@@@@@@@@@@@@@@O@@@@@@@@@@@@@@@'@@'
+           `@@@@@@@@@@@@@@@@@@OOo@@@@@@@@@@@@@@@@@@@@O@@@@@@@@@@@@@@@ a'
+               `@@@@@@@@@@@@@@OOo@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@@@@@@'
+                  `@@@@@@@@@@@Oo@@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@@'
+                      `@@@@@@Oo@@@@O@@@@@@@@@@@@@@@@@@@'o@@'
+                          `@@@@@@@@oO@@@@@@@@@@@@@@@@@ a'
+                              `@@@@@oO@@@@@@@@@@@@@@' '
+                                '@@@o'`@@@@@@@@'
+                                 @'   .@@@@'
+                                     @@'
+                                   @'</pre>
+            <pre>                        ..,,,,,,,,,,,,,,,,..
+                        ..,,;;;;;;;;;;;;;;;;;;;;;;;;;;,,.
+                    .,::::;;;;aaaaaaaaaaaaaaaaaaaaaaaaaaa;;,,.
+                .,;;,:::a@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@a,
+              ,;;;;.,a@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@a
+           ,;;;;%;.,@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@a,
+        ,;%;;;;%%;,@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+     ,;;%%;;;;;%%;;@@@@@@@@@@@@@@'%v%v%v%v%v%v%v%v%v%v%v%v`@@@@@@@@@
+   ,;;%%;;;;:;;;%;;@@@@@@@@@'%vvvvvvvvvnnnnnnnnnnnnnnnnvvvvvv%`@@@@'
+  ,;%%;;;;;:;;;;;;;;@@@@@'%vvva@@@@@@@@avvnnnnnnnnnnvva@@@@@@@OOov,
+ ,;%;;;;;;:::;;;;;;;@@'OO%vva@@@@@@@@@@@@vvnnnnnnnnvv@@@@@@@@@@@Oov
+ ;%;;;;;;;:::;;;;;;;;'oO%vvn@@%nvvvvvvvv%nnnnnnnnnnnnn%vvvvvvnn%@Ov
+ ;;;;;;;;;:::;;;;;;::;oO%vvnnnn>>nn.   `nnnnnnnnnnnn>>nn.   `nnnvv'
+ ;;;;;;;;;:::;;;;;;::;oO%vvnnvvmmmmmmmmmmvvvnnnnnn;%mmmmmmmmmmmmvv,
+ ;;;;;;;;;:::;;;;;;::;oO%vvmmmmmmmmmmmmmmmmmvvnnnv;%mmmmmmmmmmmmmmmv,
+ ;;;;;;;;;;:;;;;;;::;;oO%vmmmmnnnnnnnnnnnnmmvvnnnvmm;%vvnnnnnnnnnmmmv
+  `;%;;;;;;;:;;;;::;;o@@%vvmmnnnnnnnnnnnvnnnnnnnnnnmmm;%vvvnnnnnnmmmv
+   `;;%%;;;;;:;;;::;.oO@@%vmmnnnnnnnnnvv%;nnnnnnnnnmmm;%vvvnnnnnnmmv'
+     `;;;%%;;;:;;;::;.o@@%vvnnnnnnnnnnnvv%;nnnnnnnmm;%vvvnnnnnnnv%'@a.
+      a`;;;%%;;:;;;::;.o@@%vvvvvvvvvvvvvaa@@@@@@@@@@@@aa%%vvvvv%%@@@@o.
+     .@@o`;;;%;;;;;;::;,o@@@%vvvvvvva@@@@@@@@@@@@@@@@@@@@@avvvva@@@@@%O,
+    .@@@@@Oo`;;;;;;;;::;o@@@@@@@@@@@@@@@@@@@@"""""""@@@@@@@@@@@@@@@@@OO@a
+  .@@@@@@@@@OOo`;;;;;;:;o@@@@@@@@@@@@@@@@"           "@@@@@@@@@@@@@@oOO@@@,
+ .@@@@o@@@@@@@OOo`;;;;:;o,@@@@@@@@@@%vvvvvvvvvvvvvvvvvv%%@@@@@@@@@oOOO@@@@@,
+ @@@@o@@@@@@@@@OOo;::;'oOOooooooooOOOo%vvvvvvvvvvvvvv%oOOooooooooOOO@@@O@@@,
+ @@@oO@@@@@@@@@OOa@@@@@a,oOOOOOOOOOOOOOOoooooooooooooOOOOOOOOOOOOOO@@@@Oo@@@
+ @@@oO@@@@@@@OOa@@@@@@@@Oo,oO@@@@@@@@@@OOOOOOOOOOOOOO@@@@@@@@@@@@@@@@@@Oo@@@
+ @@@oO@@@@@@OO@@@@@@@@@@@OO,oO@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@
+ @@@@o@@@@@@OO@@@@@@@@@@OOO,oO@@@@@@@@@O@@@@@@@@@@@@@@@@@@@@@o@@@@@@@@@O@@@@
+ @@@@@o@@@@@OOo@@@@@@@OOOO'oOO@@@@@@@@Oo@@@@@@@@@@@@O@@@@@@@@Oo@@@@@@@@@@@@a
+`@@@@@@@O@@@OOOo`OOOOOOO'oOO@@@@@@@@@O@@@@@@@@@@@@@@@O@@@@@@@@Oo@@@@@@@@@@@@
+ `@@@@@OO@@@@@OOOooooooooOO@@@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@@@@@Oo@@@@@@oO@@@@
+   `@@@OO@@@@@@@@@@@@@@@@@@@O@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@@@@@O@@@@@@@oO@@@'
+      `@@`O@@@@@@@@@@@@@@@@@@@Oo@@@@@@@@@@@@@@@@@@@@@@Oo@@@@@@@@@@@@@@@O@@@'
+        `@ @@@@@@@@@@@@@@@@@@@OOo@@@@@@@@@@@@@@@@@@@@@O@@@@@@@@@@@@@@@'@@'
+           `@@@@@@@@@@@@@@@@@@OOo@@@@@@@@@@@@@@@@@@@@O@@@@@@@@@@@@@@@ a'
+               `@@@@@@@@@@@@@@OOo@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@@@@@@'
+                  `@@@@@@@@@@@Oo@@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@@'
+                      `@@@@@@Oo@@@@O@@@@@@@@@@@@@@@@@@@'o@@'
+                          `@@@@@@@@oO@@@@@@@@@@@@@@@@@ a'
+                              `@@@@@oO@@@@@@@@@@@@@@' '
+                                '@@@o'`@@@@@@@@'
+                                 @'   .@@@@'
+                                     @@'
+                                   @'</pre>
+            <pre>                         ..,,,,,,,,,,,,,,,,..
+                        ..,,;;;;;;;;;;;;;;;;;;;;;;;;;;,,.
+                    .,::::;;;;aaaaaaaaaaaaaaaaaaaaaaaaaaa;;,,.
+                .,;;,:::a@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@a,
+              ,;;;;.,a@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@a
+           ,;;;;%;.,@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@a,
+        ,;%;;;;%%;,@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+     ,;;%%;;;;;%%;;@@@@@@@@@@@@@@'%v%v%v%v%v%v%v%v%v%v%v%v`@@@@@@@@@
+   ,;;%%;;;;:;;;%;;@@@@@@@@@'%vvvvvvvvvnnnnnnnnnnnnnnnnvvvvvv%`@@@@'
+  ,;%%;;;;;:;;;;;;;;@@@@@'%vvva@@@@@@@@avvnnnnnnnnnnvva@@@@@@@OOov,
+ ,;%;;;;;;:::;;;;;;;@@'OO%vva@@@@@@@@@@@@vvnnnnnnnnvv@@@@@@@@@@@Oov
+ ;%;;;;;;;:::;;;;;;;;'oO%vvn@@%nvvvvvvvv%nnnnnnnnnnnnn%vvvvvvnn%@Ov
+ ;;;;;;;;;:::;;;;;;::;oO%vvnnnn>>nn.   `nnnnnnnnnnnn>>nn.   `nnnvv'
+ ;;;;;;;;;:::;;;;;;::;oO%vvnnvvmmmmmmmmmmvvvnnnnnn;%mmmmmmmmmmmmvv,
+ ;;;;;;;;;:::;;;;;;::;oO%vvmmmmmmmmmmmmmmmmmvvnnnv;%mmmmmmmmmmmmmmmv,
+ ;;;;;;;;;;:;;;;;;::;;oO%vmmmmnnnnnnnnnnnnmmvvnnnvmm;%vvnnnnnnnnnmmmv
+  `;%;;;;;;;:;;;;::;;o@@%vvmmnnnnnnnnnnnvnnnnnnnnnnmmm;%vvvnnnnnnmmmv
+   `;;%%;;;;;:;;;::;.oO@@%vmmnnnnnnnnnvv%;nnnnnnnnnmmm;%vvvnnnnnnmmv'
+     `;;;%%;;;:;;;::;.o@@%vvnnnnnnnnnnnvv%;nnnnnnnmm;%vvvnnnnnnnv%'@a.
+      a`;;;%%;;:;;;::;.o@@%vvvvvvvvvvvvvaa@@@@@@@@@@@@aa%%vvvvv%%@@@@o.
+     .@@o`;;;%;;;;;;::;,o@@@%vvvvvvva@@@@@@@@@@@@@@@@@@@@@avvvva@@@@@%O,
+    .@@@@@Oo`;;;;;;;;::;o@@@@@@@@@@@@@@@@@@@@"""""""@@@@@@@@@@@@@@@@@OO@a
+  .@@@@@@@@@OOo`;;;;;;:;o@@@@@@@@@@@@@@@@"           "@@@@@@@@@@@@@@oOO@@@,
+ .@@@@o@@@@@@@OOo`;;;;:;o,@@@@@@@@@@%vvvvvvvvvvvvvvvvvv%%@@@@@@@@@oOOO@@@@@,
+ @@@@o@@@@@@@@@OOo;::;'oOOooooooooOOOo%vvvvvvvvvvvvvv%oOOooooooooOOO@@@O@@@,
+ @@@oO@@@@@@@@@OOa@@@@@a,oOOOOOOOOOOOOOOoooooooooooooOOOOOOOOOOOOOO@@@@Oo@@@
+ @@@oO@@@@@@@OOa@@@@@@@@Oo,oO@@@@@@@@@@OOOOOOOOOOOOOO@@@@@@@@@@@@@@@@@@Oo@@@
+ @@@oO@@@@@@OO@@@@@@@@@@@OO,oO@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@
+ @@@@o@@@@@@OO@@@@@@@@@@OOO,oO@@@@@@@@@O@@@@@@@@@@@@@@@@@@@@@o@@@@@@@@@O@@@@
+ @@@@@o@@@@@OOo@@@@@@@OOOO'oOO@@@@@@@@Oo@@@@@@@@@@@@O@@@@@@@@Oo@@@@@@@@@@@@a
+`@@@@@@@O@@@OOOo`OOOOOOO'oOO@@@@@@@@@O@@@@@@@@@@@@@@@O@@@@@@@@Oo@@@@@@@@@@@@
+ `@@@@@OO@@@@@OOOooooooooOO@@@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@@@@@Oo@@@@@@oO@@@@
+   `@@@OO@@@@@@@@@@@@@@@@@@@O@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@@@@@O@@@@@@@oO@@@'
+      `@@`O@@@@@@@@@@@@@@@@@@@Oo@@@@@@@@@@@@@@@@@@@@@@Oo@@@@@@@@@@@@@@@O@@@'
+        `@ @@@@@@@@@@@@@@@@@@@OOo@@@@@@@@@@@@@@@@@@@@@O@@@@@@@@@@@@@@@'@@'
+           `@@@@@@@@@@@@@@@@@@OOo@@@@@@@@@@@@@@@@@@@@O@@@@@@@@@@@@@@@ a'
+               `@@@@@@@@@@@@@@OOo@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@@@@@@'
+                  `@@@@@@@@@@@Oo@@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@@'
+                      `@@@@@@Oo@@@@O@@@@@@@@@@@@@@@@@@@'o@@'
+                          `@@@@@@@@oO@@@@@@@@@@@@@@@@@ a'
+                              `@@@@@oO@@@@@@@@@@@@@@' '
+                                '@@@o'`@@@@@@@@'
+                                 @'   .@@@@'
+                                     @@'
+                                   @'</pre>
+            <pre>                        ..,,,,,,,,,,,,,,,,..
+                        ..,,;;;;;;;;;;;;;;;;;;;;;;;;;;,,.
+                    .,::::;;;;aaaaaaaaaaaaaaaaaaaaaaaaaaa;;,,.
+                .,;;,:::a@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@a,
+              ,;;;;.,a@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@a
+           ,;;;;%;.,@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@a,
+        ,;%;;;;%%;,@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+     ,;;%%;;;;;%%;;@@@@@@@@@@@@@@'%v%v%v%v%v%v%v%v%v%v%v%v`@@@@@@@@@
+   ,;;%%;;;;:;;;%;;@@@@@@@@@'%vvvvvvvvvnnnnnnnnnnnnnnnnvvvvvv%`@@@@'
+  ,;%%;;;;;:;;;;;;;;@@@@@'%vvva@@@@@@@@avvnnnnnnnnnnvva@@@@@@@OOov,
+ ,;%;;;;;;:::;;;;;;;@@'OO%vva@@@@@@@@@@@@vvnnnnnnnnvv@@@@@@@@@@@Oov
+ ;%;;;;;;;:::;;;;;;;;'oO%vvn@@%nvvvvvvvv%nnnnnnnnnnnnn%vvvvvvnn%@Ov
+ ;;;;;;;;;:::;;;;;;::;oO%vvnnnn>>nn.   `nnnnnnnnnnnn>>nn.   `nnnvv'
+ ;;;;;;;;;:::;;;;;;::;oO%vvnnvvmmmmmmmmmmvvvnnnnnn;%mmmmmmmmmmmmvv,
+ ;;;;;;;;;:::;;;;;;::;oO%vvmmmmmmmmmmmmmmmmmvvnnnv;%mmmmmmmmmmmmmmmv,
+ ;;;;;;;;;;:;;;;;;::;;oO%vmmmmnnnnnnnnnnnnmmvvnnnvmm;%vvnnnnnnnnnmmmv
+  `;%;;;;;;;:;;;;::;;o@@%vvmmnnnnnnnnnnnvnnnnnnnnnnmmm;%vvvnnnnnnmmmv
+   `;;%%;;;;;:;;;::;.oO@@%vmmnnnnnnnnnvv%;nnnnnnnnnmmm;%vvvnnnnnnmmv'
+     `;;;%%;;;:;;;::;.o@@%vvnnnnnnnnnnnvv%;nnnnnnnmm;%vvvnnnnnnnv%'@a.
+      a`;;;%%;;:;;;::;.o@@%vvvvvvvvvvvvvaa@@@@@@@@@@@@aa%%vvvvv%%@@@@o.
+     .@@o`;;;%;;;;;;::;,o@@@%vvvvvvva@@@@@@@@@@@@@@@@@@@@@avvvva@@@@@%O,
+    .@@@@@Oo`;;;;;;;;::;o@@@@@@@@@@@@@@@@@@@@"""""""@@@@@@@@@@@@@@@@@OO@a
+  .@@@@@@@@@OOo`;;;;;;:;o@@@@@@@@@@@@@@@@"           "@@@@@@@@@@@@@@oOO@@@,
+ .@@@@o@@@@@@@OOo`;;;;:;o,@@@@@@@@@@%vvvvvvvvvvvvvvvvvv%%@@@@@@@@@oOOO@@@@@,
+ @@@@o@@@@@@@@@OOo;::;'oOOooooooooOOOo%vvvvvvvvvvvvvv%oOOooooooooOOO@@@O@@@,
+ @@@oO@@@@@@@@@OOa@@@@@a,oOOOOOOOOOOOOOOoooooooooooooOOOOOOOOOOOOOO@@@@Oo@@@
+ @@@oO@@@@@@@OOa@@@@@@@@Oo,oO@@@@@@@@@@OOOOOOOOOOOOOO@@@@@@@@@@@@@@@@@@Oo@@@
+ @@@oO@@@@@@OO@@@@@@@@@@@OO,oO@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@
+ @@@@o@@@@@@OO@@@@@@@@@@OOO,oO@@@@@@@@@O@@@@@@@@@@@@@@@@@@@@@o@@@@@@@@@O@@@@
+ @@@@@o@@@@@OOo@@@@@@@OOOO'oOO@@@@@@@@Oo@@@@@@@@@@@@O@@@@@@@@Oo@@@@@@@@@@@@a
+`@@@@@@@O@@@OOOo`OOOOOOO'oOO@@@@@@@@@O@@@@@@@@@@@@@@@O@@@@@@@@Oo@@@@@@@@@@@@
+ `@@@@@OO@@@@@OOOooooooooOO@@@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@@@@@Oo@@@@@@oO@@@@
+   `@@@OO@@@@@@@@@@@@@@@@@@@O@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@@@@@O@@@@@@@oO@@@'
+      `@@`O@@@@@@@@@@@@@@@@@@@Oo@@@@@@@@@@@@@@@@@@@@@@Oo@@@@@@@@@@@@@@@O@@@'
+        `@ @@@@@@@@@@@@@@@@@@@OOo@@@@@@@@@@@@@@@@@@@@@O@@@@@@@@@@@@@@@'@@'
+           `@@@@@@@@@@@@@@@@@@OOo@@@@@@@@@@@@@@@@@@@@O@@@@@@@@@@@@@@@ a'
+               `@@@@@@@@@@@@@@OOo@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@@@@@@'
+                  `@@@@@@@@@@@Oo@@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@@'
+                      `@@@@@@Oo@@@@O@@@@@@@@@@@@@@@@@@@'o@@'
+                          `@@@@@@@@oO@@@@@@@@@@@@@@@@@ a'
+                              `@@@@@oO@@@@@@@@@@@@@@' '
+                                '@@@o'`@@@@@@@@'
+                                 @'   .@@@@'
+                                     @@'
+                                   @'</pre>
+            <pre>                        ..,,,,,,,,,,,,,,,,..
+                        ..,,;;;;;;;;;;;;;;;;;;;;;;;;;;,,.
+                    .,::::;;;;aaaaaaaaaaaaaaaaaaaaaaaaaaa;;,,.
+                .,;;,:::a@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@a,
+              ,;;;;.,a@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@a
+           ,;;;;%;.,@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@a,
+        ,;%;;;;%%;,@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+     ,;;%%;;;;;%%;;@@@@@@@@@@@@@@'%v%v%v%v%v%v%v%v%v%v%v%v`@@@@@@@@@
+   ,;;%%;;;;:;;;%;;@@@@@@@@@'%vvvvvvvvvnnnnnnnnnnnnnnnnvvvvvv%`@@@@'
+  ,;%%;;;;;:;;;;;;;;@@@@@'%vvva@@@@@@@@avvnnnnnnnnnnvva@@@@@@@OOov,
+ ,;%;;;;;;:::;;;;;;;@@'OO%vva@@@@@@@@@@@@vvnnnnnnnnvv@@@@@@@@@@@Oov
+ ;%;;;;;;;:::;;;;;;;;'oO%vvn@@%nvvvvvvvv%nnnnnnnnnnnnn%vvvvvvnn%@Ov
+ ;;;;;;;;;:::;;;;;;::;oO%vvnnnn>>nn.   `nnnnnnnnnnnn>>nn.   `nnnvv'
+ ;;;;;;;;;:::;;;;;;::;oO%vvnnvvmmmmmmmmmmvvvnnnnnn;%mmmmmmmmmmmmvv,
+ ;;;;;;;;;:::;;;;;;::;oO%vvmmmmmmmmmmmmmmmmmvvnnnv;%mmmmmmmmmmmmmmmv,
+ ;;;;;;;;;;:;;;;;;::;;oO%vmmmmnnnnnnnnnnnnmmvvnnnvmm;%vvnnnnnnnnnmmmv
+  `;%;;;;;;;:;;;;::;;o@@%vvmmnnnnnnnnnnnvnnnnnnnnnnmmm;%vvvnnnnnnmmmv
+   `;;%%;;;;;:;;;::;.oO@@%vmmnnnnnnnnnvv%;nnnnnnnnnmmm;%vvvnnnnnnmmv'
+     `;;;%%;;;:;;;::;.o@@%vvnnnnnnnnnnnvv%;nnnnnnnmm;%vvvnnnnnnnv%'@a.
+      a`;;;%%;;:;;;::;.o@@%vvvvvvvvvvvvvaa@@@@@@@@@@@@aa%%vvvvv%%@@@@o.
+     .@@o`;;;%;;;;;;::;,o@@@%vvvvvvva@@@@@@@@@@@@@@@@@@@@@avvvva@@@@@%O,
+    .@@@@@Oo`;;;;;;;;::;o@@@@@@@@@@@@@@@@@@@@"""""""@@@@@@@@@@@@@@@@@OO@a
+  .@@@@@@@@@OOo`;;;;;;:;o@@@@@@@@@@@@@@@@"           "@@@@@@@@@@@@@@oOO@@@,
+ .@@@@o@@@@@@@OOo`;;;;:;o,@@@@@@@@@@%vvvvvvvvvvvvvvvvvv%%@@@@@@@@@oOOO@@@@@,
+ @@@@o@@@@@@@@@OOo;::;'oOOooooooooOOOo%vvvvvvvvvvvvvv%oOOooooooooOOO@@@O@@@,
+ @@@oO@@@@@@@@@OOa@@@@@a,oOOOOOOOOOOOOOOoooooooooooooOOOOOOOOOOOOOO@@@@Oo@@@
+ @@@oO@@@@@@@OOa@@@@@@@@Oo,oO@@@@@@@@@@OOOOOOOOOOOOOO@@@@@@@@@@@@@@@@@@Oo@@@
+ @@@oO@@@@@@OO@@@@@@@@@@@OO,oO@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@
+ @@@@o@@@@@@OO@@@@@@@@@@OOO,oO@@@@@@@@@O@@@@@@@@@@@@@@@@@@@@@o@@@@@@@@@O@@@@
+ @@@@@o@@@@@OOo@@@@@@@OOOO'oOO@@@@@@@@Oo@@@@@@@@@@@@O@@@@@@@@Oo@@@@@@@@@@@@a
+`@@@@@@@O@@@OOOo`OOOOOOO'oOO@@@@@@@@@O@@@@@@@@@@@@@@@O@@@@@@@@Oo@@@@@@@@@@@@
+ `@@@@@OO@@@@@OOOooooooooOO@@@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@@@@@Oo@@@@@@oO@@@@
+   `@@@OO@@@@@@@@@@@@@@@@@@@O@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@@@@@O@@@@@@@oO@@@'
+      `@@`O@@@@@@@@@@@@@@@@@@@Oo@@@@@@@@@@@@@@@@@@@@@@Oo@@@@@@@@@@@@@@@O@@@'
+        `@ @@@@@@@@@@@@@@@@@@@OOo@@@@@@@@@@@@@@@@@@@@@O@@@@@@@@@@@@@@@'@@'
+           `@@@@@@@@@@@@@@@@@@OOo@@@@@@@@@@@@@@@@@@@@O@@@@@@@@@@@@@@@ a'
+               `@@@@@@@@@@@@@@OOo@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@@@@@@'
+                  `@@@@@@@@@@@Oo@@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@@'
+                      `@@@@@@Oo@@@@O@@@@@@@@@@@@@@@@@@@'o@@'
+                          `@@@@@@@@oO@@@@@@@@@@@@@@@@@ a'
+                              `@@@@@oO@@@@@@@@@@@@@@' '
+                                '@@@o'`@@@@@@@@'
+                                 @'   .@@@@'
+                                     @@'
+                                   @'</pre>
+            <pre>                        ..,,,,,,,,,,,,,,,,..
+                        ..,,;;;;;;;;;;;;;;;;;;;;;;;;;;,,.
+                    .,::::;;;;aaaaaaaaaaaaaaaaaaaaaaaaaaa;;,,.
+                .,;;,:::a@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@a,
+              ,;;;;.,a@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@a
+           ,;;;;%;.,@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@a,
+        ,;%;;;;%%;,@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+     ,;;%%;;;;;%%;;@@@@@@@@@@@@@@'%v%v%v%v%v%v%v%v%v%v%v%v`@@@@@@@@@
+   ,;;%%;;;;:;;;%;;@@@@@@@@@'%vvvvvvvvvnnnnnnnnnnnnnnnnvvvvvv%`@@@@'
+  ,;%%;;;;;:;;;;;;;;@@@@@'%vvva@@@@@@@@avvnnnnnnnnnnvva@@@@@@@OOov,
+ ,;%;;;;;;:::;;;;;;;@@'OO%vva@@@@@@@@@@@@vvnnnnnnnnvv@@@@@@@@@@@Oov
+ ;%;;;;;;;:::;;;;;;;;'oO%vvn@@%nvvvvvvvv%nnnnnnnnnnnnn%vvvvvvnn%@Ov
+ ;;;;;;;;;:::;;;;;;::;oO%vvnnnn>>nn.   `nnnnnnnnnnnn>>nn.   `nnnvv'
+ ;;;;;;;;;:::;;;;;;::;oO%vvnnvvmmmmmmmmmmvvvnnnnnn;%mmmmmmmmmmmmvv,
+ ;;;;;;;;;:::;;;;;;::;oO%vvmmmmmmmmmmmmmmmmmvvnnnv;%mmmmmmmmmmmmmmmv,
+ ;;;;;;;;;;:;;;;;;::;;oO%vmmmmnnnnnnnnnnnnmmvvnnnvmm;%vvnnnnnnnnnmmmv
+  `;%;;;;;;;:;;;;::;;o@@%vvmmnnnnnnnnnnnvnnnnnnnnnnmmm;%vvvnnnnnnmmmv
+   `;;%%;;;;;:;;;::;.oO@@%vmmnnnnnnnnnvv%;nnnnnnnnnmmm;%vvvnnnnnnmmv'
+     `;;;%%;;;:;;;::;.o@@%vvnnnnnnnnnnnvv%;nnnnnnnmm;%vvvnnnnnnnv%'@a.
+      a`;;;%%;;:;;;::;.o@@%vvvvvvvvvvvvvaa@@@@@@@@@@@@aa%%vvvvv%%@@@@o.
+     .@@o`;;;%;;;;;;::;,o@@@%vvvvvvva@@@@@@@@@@@@@@@@@@@@@avvvva@@@@@%O,
+    .@@@@@Oo`;;;;;;;;::;o@@@@@@@@@@@@@@@@@@@@"""""""@@@@@@@@@@@@@@@@@OO@a
+  .@@@@@@@@@OOo`;;;;;;:;o@@@@@@@@@@@@@@@@"           "@@@@@@@@@@@@@@oOO@@@,
+ .@@@@o@@@@@@@OOo`;;;;:;o,@@@@@@@@@@%vvvvvvvvvvvvvvvvvv%%@@@@@@@@@oOOO@@@@@,
+ @@@@o@@@@@@@@@OOo;::;'oOOooooooooOOOo%vvvvvvvvvvvvvv%oOOooooooooOOO@@@O@@@,
+ @@@oO@@@@@@@@@OOa@@@@@a,oOOOOOOOOOOOOOOoooooooooooooOOOOOOOOOOOOOO@@@@Oo@@@
+ @@@oO@@@@@@@OOa@@@@@@@@Oo,oO@@@@@@@@@@OOOOOOOOOOOOOO@@@@@@@@@@@@@@@@@@Oo@@@
+ @@@oO@@@@@@OO@@@@@@@@@@@OO,oO@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@
+ @@@@o@@@@@@OO@@@@@@@@@@OOO,oO@@@@@@@@@O@@@@@@@@@@@@@@@@@@@@@o@@@@@@@@@O@@@@
+ @@@@@o@@@@@OOo@@@@@@@OOOO'oOO@@@@@@@@Oo@@@@@@@@@@@@O@@@@@@@@Oo@@@@@@@@@@@@a
+`@@@@@@@O@@@OOOo`OOOOOOO'oOO@@@@@@@@@O@@@@@@@@@@@@@@@O@@@@@@@@Oo@@@@@@@@@@@@
+ `@@@@@OO@@@@@OOOooooooooOO@@@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@@@@@Oo@@@@@@oO@@@@
+   `@@@OO@@@@@@@@@@@@@@@@@@@O@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@@@@@O@@@@@@@oO@@@'
+      `@@`O@@@@@@@@@@@@@@@@@@@Oo@@@@@@@@@@@@@@@@@@@@@@Oo@@@@@@@@@@@@@@@O@@@'
+        `@ @@@@@@@@@@@@@@@@@@@OOo@@@@@@@@@@@@@@@@@@@@@O@@@@@@@@@@@@@@@'@@'
+           `@@@@@@@@@@@@@@@@@@OOo@@@@@@@@@@@@@@@@@@@@O@@@@@@@@@@@@@@@ a'
+               `@@@@@@@@@@@@@@OOo@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@@@@@@'
+                  `@@@@@@@@@@@Oo@@@@@@@@@@@@@@@@@@@@@@@@@Oo@@@@'
+                      `@@@@@@Oo@@@@O@@@@@@@@@@@@@@@@@@@'o@@'
+                          `@@@@@@@@oO@@@@@@@@@@@@@@@@@ a'
+                              `@@@@@oO@@@@@@@@@@@@@@' '
+                                '@@@o'`@@@@@@@@'
+                                 @'   .@@@@'
+                                     @@'
+                                   @'</pre>
+        </div>
+        <h2 class="gifts-title">You have (<span style="color: #ff0000;">2</span>) gifts! CLICK TO OPEN NOW!</h2>
+        <!-- FINAL MESSAGE -->
+        <div id="final-message">
+            <p>I love you ❤️❤️❤️❤️ Merry Christmas! 🎄</p>
+        </div>
+        <div class="gifts-container">
+            <div class="gift-box" onclick="openGift(1)">
+                <img src="duck_gift.jpeg" alt="Gift 1" class="gift-image">
+            </div>
+            <div class="gift-box" onclick="openGift(2)">
+                <img src="duck_gift2.jpeg" alt="Gift 2" class="gift-image">
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL FOR GIFT 1: OTHERSHIP -->
+    <div id="modal-1" class="modal">
+        <div class="modal-content">
+            <button class="close-button" onclick="closeModal(1)">✕</button>
+            <h2>Gift #1: OTHERSHIP EXPERIENCE</h2>
+            <img src="othership.jpeg" alt="Othership" class="sweatshirt-img">
+            <p>As a lover of cold plunges, vitality, and vigorous Wim Hof-ing, you are sure to enjoy an afternoon at Othership (with me!).</p>
+            <p>Together, we're going to recharge our systems by having someone flap a hot lemon steam towel around the room and hurling our bodies into sweet, obscenely cold water. oh heck yea</p>
+            <p>Prepare yourself for some of the best contrast therapy Manhattan has to offer.</p>
+        </div>
+    </div>
+
+    <!-- MODAL FOR GIFT 2: SWEATSHIRT -->
+    <div id="modal-2" class="modal">
+        <div class="modal-content">
+            <button class="close-button" onclick="closeModal(2)">✕</button>
+            <h2>GIFT #2: CROWN COMFORT HARVARD SWEATER ZIP</h2>
+            <p>😭Except...OH NO! Your sweater is still in the mail!</p>
+            <p>But here's what it looks like:</p>
+            <img src="sweatshirt.jpg" alt="Your awesome sweatshirt" class="sweatshirt-img">
+            <p>Now you get to rep the Harvard crest 😤 wear it well my guy</p>
+            <p>I DID NOT REALIZE HOW CUSTOM THIS WAS AND THEREFORE HOW MUCH LONGER IT WOULD TAKE. I ADDED PRIORITY SHIPPING SO FINGERS CROSSED. It's on its way and will arrive VERY SOON!</p>
+        </div>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Audio for typing sound -->
+    <audio id="typing-sound" src="typing-sound.mp3" preload="auto" loop></audio>
+
+    <!-- Typed.js for typewriter effect -->
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <!-- Anime.js for smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+
+    <script>
+        let giftsOpened = 0;
+
+        // Wait for user click to start (enables audio)
+        function startExperience() {
+            // Hide overlay
+            document.getElementById('start-overlay').style.display = 'none';
+
+            // Start animations
+            initAnimations();
+        }
+
+        // Initialize animations
+        function initAnimations() {
+            // Play typing sound
+            const typingSound = document.getElementById('typing-sound');
+            typingSound.volume = 0.5; // Adjust volume (0.0 to 1.0)
+
+            // Start playing - should work now since user clicked
+            typingSound.play().then(() => {
+                console.log('Typing sound playing');
+            }).catch(e => {
+                console.log('Audio play failed:', e);
+            });
+
+            // Typed.js for typewriter effect
+            const typed = new Typed('#typed-text', {
+                strings: ['welcome to...'],
+                typeSpeed: 100,
+                showCursor: true,
+                cursorChar: '|',
+                onComplete: function(self) {
+                    // Stop typing sound
+                    typingSound.pause();
+                    typingSound.currentTime = 0;
+
+                    // After typing is done, trigger the BANG animation (3 second pause)
+                    setTimeout(() => {
+                        animateBang();
+                    }, 4500);
+                }
+            });
+        }
+
+        function loopShakeAndSpin() {
+            // Show button after 2 complete loops
+            // Each loop = shake (1450ms) + spin (1800ms) = 3250ms
+            // Two loops = 6500ms
+            setTimeout(() => {
+                // Fade in
+                anime({
+                    targets: '.enter-button',
+                    opacity: [0, 1],
+                    duration: 1500,
+                    easing: 'easeInOutQuad',
+                    complete: function() {
+                        // Start button pulse animation - more obvious
+                        anime({
+                            targets: '.enter-button',
+                            scale: [1, 1.15, 1],
+                            duration: 1500,
+                            easing: 'easeInOutQuad',
+                            loop: true
+                        });
+                    }
+                });
+            }, 6800);
+
+            // Create a looping timeline: shake -> spin -> repeat
+            const loopTimeline = anime.timeline({
+                loop: true
+            });
+
+            // Intense shake for 2 seconds
+            loopTimeline.add({
+                targets: '#title-part2',
+                translateX: [
+                    { value: -8, duration: 50 },
+                    { value: 8, duration: 50 },
+                    { value: -7, duration: 50 },
+                    { value: 7, duration: 50 },
+                    { value: -8, duration: 50 },
+                    { value: 8, duration: 50 },
+                    { value: -7, duration: 50 },
+                    { value: 7, duration: 50 },
+                    { value: -8, duration: 50 },
+                    { value: 8, duration: 50 },
+                    { value: -7, duration: 50 },
+                    { value: 7, duration: 50 },
+                    { value: -8, duration: 50 },
+                    { value: 8, duration: 50 },
+                    { value: -7, duration: 50 },
+                    { value: 7, duration: 50 },
+                    { value: -8, duration: 50 },
+                    { value: 8, duration: 50 },
+                    { value: -7, duration: 50 },
+                    { value: 7, duration: 50 },
+                    { value: -8, duration: 50 },
+                    { value: 8, duration: 50 },
+                    { value: -7, duration: 50 },
+                    { value: 7, duration: 50 },
+                    { value: -8, duration: 50 },
+                    { value: 8, duration: 50 },
+                    { value: -7, duration: 50 },
+                    { value: 7, duration: 50 },
+                    { value: 0, duration: 50 }
+                ],
+                translateY: [
+                    { value: -5, duration: 50 },
+                    { value: 5, duration: 50 },
+                    { value: -4, duration: 50 },
+                    { value: 4, duration: 50 },
+                    { value: -5, duration: 50 },
+                    { value: 5, duration: 50 },
+                    { value: -4, duration: 50 },
+                    { value: 4, duration: 50 },
+                    { value: -5, duration: 50 },
+                    { value: 5, duration: 50 },
+                    { value: -4, duration: 50 },
+                    { value: 4, duration: 50 },
+                    { value: -5, duration: 50 },
+                    { value: 5, duration: 50 },
+                    { value: -4, duration: 50 },
+                    { value: 4, duration: 50 },
+                    { value: -5, duration: 50 },
+                    { value: 5, duration: 50 },
+                    { value: -4, duration: 50 },
+                    { value: 4, duration: 50 },
+                    { value: -5, duration: 50 },
+                    { value: 5, duration: 50 },
+                    { value: -4, duration: 50 },
+                    { value: 4, duration: 50 },
+                    { value: -5, duration: 50 },
+                    { value: 5, duration: 50 },
+                    { value: -4, duration: 50 },
+                    { value: 4, duration: 50 },
+                    { value: 0, duration: 50 }
+                ],
+                rotate: 0, // Keep rotation at 0 during shake
+                easing: 'easeInOutQuad'
+            });
+
+            // Spin 360 degrees smoothly
+            loopTimeline.add({
+                targets: '#title-part2',
+                rotate: '+=360', // Add 360 degrees to current rotation
+                translateX: 0,
+                translateY: 0,
+                duration: 1800,
+                easing: 'linear'
+            });
+        }
+
+        function animateBang() {
+            // Hide "welcome to..." text
+            document.querySelector('.title-part1').style.opacity = '0';
+
+            // Change landing screen background to transparent
+            document.getElementById('landing-screen').style.background = 'transparent';
+
+            // Start and fade in background video
+            const video = document.getElementById('background-video');
+            video.play().then(() => {
+                console.log('Video playing');
+            }).catch(e => {
+                console.log('Video play failed:', e);
+            });
+
+            anime({
+                targets: '#background-video',
+                opacity: [0, 1],
+                duration: 500,
+                easing: 'linear'
+            });
+
+            // Anime.js for BANG effect
+            const timeline = anime.timeline();
+
+            // BANG IN animation
+            timeline.add({
+                targets: '#title-part2',
+                scale: [0.3, 1.2, 1],
+                opacity: [0, 1],
+                duration: 600,
+                easing: 'easeOutElastic(1, .8)'
+            });
+
+            // REVERBERATE animation - INTENSE shake for 2 seconds
+            timeline.add({
+                targets: '#title-part2',
+                translateX: [
+                    { value: -8, duration: 50 },
+                    { value: 8, duration: 50 },
+                    { value: -7, duration: 50 },
+                    { value: 7, duration: 50 },
+                    { value: -8, duration: 50 },
+                    { value: 8, duration: 50 },
+                    { value: -7, duration: 50 },
+                    { value: 7, duration: 50 },
+                    { value: -8, duration: 50 },
+                    { value: 8, duration: 50 },
+                    { value: -7, duration: 50 },
+                    { value: 7, duration: 50 },
+                    { value: -8, duration: 50 },
+                    { value: 8, duration: 50 },
+                    { value: -7, duration: 50 },
+                    { value: 7, duration: 50 },
+                    { value: -8, duration: 50 },
+                    { value: 8, duration: 50 },
+                    { value: -7, duration: 50 },
+                    { value: 7, duration: 50 },
+                    { value: -8, duration: 50 },
+                    { value: 8, duration: 50 },
+                    { value: -7, duration: 50 },
+                    { value: 7, duration: 50 },
+                    { value: -8, duration: 50 },
+                    { value: 8, duration: 50 },
+                    { value: -7, duration: 50 },
+                    { value: 7, duration: 50 },
+                    { value: 0, duration: 100 }
+                ],
+                translateY: [
+                    { value: -5, duration: 50 },
+                    { value: 5, duration: 50 },
+                    { value: -4, duration: 50 },
+                    { value: 4, duration: 50 },
+                    { value: -5, duration: 50 },
+                    { value: 5, duration: 50 },
+                    { value: -4, duration: 50 },
+                    { value: 4, duration: 50 },
+                    { value: -5, duration: 50 },
+                    { value: 5, duration: 50 },
+                    { value: -4, duration: 50 },
+                    { value: 4, duration: 50 },
+                    { value: -5, duration: 50 },
+                    { value: 5, duration: 50 },
+                    { value: -4, duration: 50 },
+                    { value: 4, duration: 50 },
+                    { value: -5, duration: 50 },
+                    { value: 5, duration: 50 },
+                    { value: -4, duration: 50 },
+                    { value: 4, duration: 50 },
+                    { value: -5, duration: 50 },
+                    { value: 5, duration: 50 },
+                    { value: -4, duration: 50 },
+                    { value: 4, duration: 50 },
+                    { value: -5, duration: 50 },
+                    { value: 5, duration: 50 },
+                    { value: -4, duration: 50 },
+                    { value: 4, duration: 50 },
+                    { value: 0, duration: 100 }
+                ],
+                easing: 'easeInOutQuad',
+                complete: function() {
+                    // Start the looping shake + spin animation
+                    loopShakeAndSpin();
+                }
+            }, '-=100');
+
+            // Don't show button immediately - wait for 2 loops
+            // Button will be triggered separately after 2 shake+spin cycles
+        }
+
+        function glitchTitle() {
+            // Random glitch every 2-3 seconds
+            const glitchInterval = Math.random() * 1000 + 2000;
+
+            setTimeout(() => {
+                // Quick glitch movement
+                anime({
+                    targets: '.gifts-title',
+                    translateX: [
+                        { value: Math.random() * 20 - 10, duration: 50 },
+                        { value: Math.random() * 20 - 10, duration: 50 },
+                        { value: Math.random() * 20 - 10, duration: 50 },
+                        { value: 0, duration: 50 }
+                    ],
+                    translateY: [
+                        { value: Math.random() * 15 - 7, duration: 50 },
+                        { value: Math.random() * 15 - 7, duration: 50 },
+                        { value: Math.random() * 15 - 7, duration: 50 },
+                        { value: 0, duration: 50 }
+                    ],
+                    easing: 'linear',
+                    complete: function() {
+                        // Continue glitching
+                        glitchTitle();
+                    }
+                });
+            }, glitchInterval);
+        }
+
+        function enterGifts() {
+            // Stop the background video
+            const video = document.getElementById('background-video');
+            video.pause();
+            video.currentTime = 0;
+
+            document.getElementById('landing-screen').classList.add('hidden');
+            document.getElementById('gifts-screen').classList.add('visible');
+            createConfetti();
+
+            // Start glitch animation
+            glitchTitle();
+        }
+
+        function openGift(giftNumber) {
+            document.getElementById(`modal-${giftNumber}`).style.display = 'flex';
+            giftsOpened++;
+
+            if (giftsOpened === 2) {
+                setTimeout(() => {
+                    document.querySelector('.gifts-title').style.display = 'none';
+                    document.getElementById('final-message').style.display = 'block';
+                }, 1000);
+            }
+        }
+
+        function closeModal(modalNumber) {
+            document.getElementById(`modal-${modalNumber}`).style.display = 'none';
+        }
+
+        // Simple confetti effect
+        function createConfetti() {
+            const duration = 3 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            const canvas = document.getElementById('confetti-canvas');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            canvas.style.position = 'fixed';
+            canvas.style.top = '0';
+            canvas.style.left = '0';
+            canvas.style.pointerEvents = 'none';
+            canvas.style.zIndex = '9999';
+
+            const ctx = canvas.getContext('2d');
+            const confettiPieces = [];
+
+            // Create Christmas tree rain
+            for (let i = 0; i < 50; i++) {
+                confettiPieces.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 20 + 20,
+                    speedY: Math.random() * 3 + 2,
+                    speedX: Math.random() * 2 - 1,
+                    rotation: Math.random() * 360
+                });
+            }
+
+            function drawConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                confettiPieces.forEach((piece, index) => {
+                    ctx.save();
+                    ctx.translate(piece.x, piece.y);
+                    ctx.rotate(piece.rotation * Math.PI / 180);
+                    ctx.font = `${piece.size}px Arial`;
+                    ctx.fillText('🎄', 0, 0);
+                    ctx.restore();
+
+                    piece.y += piece.speedY;
+                    piece.x += piece.speedX;
+                    piece.rotation += 2;
+
+                    if (piece.y > canvas.height) {
+                        confettiPieces.splice(index, 1);
+                    }
+                });
+
+                if (confettiPieces.length > 0) {
+                    requestAnimationFrame(drawConfetti);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+
+            drawConfetti();
+        }
+    </script>
+</body>
+</html>
