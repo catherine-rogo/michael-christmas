@@ -701,6 +701,10 @@
     <!-- Audio for typing sound -->
     <audio id="typing-sound" src="typing-sound.mp3" preload="auto" loop></audio>
 
+    <!-- Audio for gift box hover sounds -->
+    <audio id="quack-sound" src="quack.mp3" preload="auto"></audio>
+    <audio id="pipes-sound" src="pipes.mp3" preload="auto"></audio>
+
     <!-- Typed.js for typewriter effect -->
     <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
     <!-- Anime.js for smooth animations -->
@@ -1091,6 +1095,25 @@
 
             drawConfetti();
         }
+
+        // Add hover sound effects for gift boxes
+        document.addEventListener('DOMContentLoaded', function() {
+            const quackSound = document.getElementById('quack-sound');
+            const pipesSound = document.getElementById('pipes-sound');
+            const giftBoxes = document.querySelectorAll('.gift-box');
+
+            // Gift box 1 - quack sound
+            giftBoxes[0].addEventListener('mouseenter', function() {
+                quackSound.currentTime = 0; // Reset to start
+                quackSound.play().catch(e => console.log('Audio play failed:', e));
+            });
+
+            // Gift box 2 - pipes sound
+            giftBoxes[1].addEventListener('mouseenter', function() {
+                pipesSound.currentTime = 0; // Reset to start
+                pipesSound.play().catch(e => console.log('Audio play failed:', e));
+            });
+        });
     </script>
 </body>
 </html>
